@@ -1559,9 +1559,12 @@ local file. In this case we will get the Consumer Price Index data from
 the Office for National Statistics website. We will use the package
 <code>httr</code> see the documentation <a href="https://httr.r-lib.org/">here</a>.</p>
 <pre class="r"><code>library(httr) # For loading the data
+
+# URL from which we want to download (full path to file):
 cpi_excel_url &lt;- &#39;https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls&#39;
 
-get_msg &lt;- httr::GET(cpi_excel_url, write_disk(cpi_excel &lt;- tempfile(fileext = &quot;.xls&quot;)))</code></pre>
+# Download the file to your Home folder. Change the &quot;path&quot; string as required.
+get_msg &lt;- httr::GET(cpi_excel_url, write_disk(path = &quot;~//consumerpriceinflationdetailedreferencetables.xls&quot;))</code></pre>
 <p>This code will create a temporary file on your machine for the data.
 This is helpful when you are not sure if you want to keep the whole file
 indefinitely as temporary files will be deleted when the computer
@@ -1572,7 +1575,7 @@ browser, save the file somewhere accessible on your computer, and copy
 the full path to the file to your clipboard. Then assign the variable
 <code>cpi_excel</code> the text path to the file you saved, for
 example:</strong></p>
-<pre class="r"><code>cpi_excel &lt;- &quot;D:\\consumerpriceinflationdetailedreferencetables.xls&quot;</code></pre>
+<pre class="r"><code>cpi_excel &lt;- &quot;~//consumerpriceinflationdetailedreferencetables.xls&quot;</code></pre>
 <p>You should then be able to continue with the examples/code below.</p>
 <blockquote>
 <p>Throughout this exercise, we strongly encourage you to open and
@@ -2029,11 +2032,11 @@ string of 14 using the <code>paste()</code> function.
 length) and pastes these together into a single character string or
 vector of strings. Note that in this case we want to make something
 reading “Month Year”, so we paste them together in that order.
-<code>paste()</code> is a very useful function for string operations;
-note that by default, it inserts a space between the two character
-strings - to avoid having these in column names (which is not good
+<code>paste()</code> is a very useful function for string operations.
+Note that by default, it inserts a space between the two character
+strings. To avoid having these in column names (which is not good
 practice), set the argument “sep” to “_“. This uses an underscore as a
-separator between the two string values, instad of a space.<br />
+separator between the two string values, instead of a space.<br />
 Again, we print the result so we can see what we’ve done:</p>
 <pre class="r"><code>col_months &lt;- cpi_table13_headers[2,]
 col_years &lt;- cpi_table13_headers[1,]

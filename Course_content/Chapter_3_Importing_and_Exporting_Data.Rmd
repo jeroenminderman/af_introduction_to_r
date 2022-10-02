@@ -225,19 +225,6 @@ If you want to find what packages you can use for what task, you can use [Cran t
 
 <br>
 
-## ONS Note!
-
-Within ONS we use a mirrored version of CRAN on our software repository called **Artifactory**. 
-
-Behind the scenes our R installation is set to install from *Artifactory* rather than *CRAN*. 
-
-This requires our up to date windows username and password. Without this the package will not install. This is why it is important for ONS staff to make sure their password is up to date in either your settings. Some users with a very old version of R may have a .rprofile - we encourage you to update to the new RStudio bundle.
-
-***
-
-
-<br>
-
 ## Installing Packages
 
 To install a package, we use the code below. 
@@ -618,7 +605,7 @@ You can use **`setwd()`** function and provide an absolute or relative file path
 
 > **For example `"C:/My_RStudio/Workspace/Intro_to_R"`**
 
-While you are working on this course, we recommend you set your working directory as the same folder as the course materials you downloaded from the learning hub. 
+While you are working on this course, we recommend you set your working directory as the same folder as the course materials you downloaded. 
 
 ```{r, eval=FALSE}
 # Setting the working directory

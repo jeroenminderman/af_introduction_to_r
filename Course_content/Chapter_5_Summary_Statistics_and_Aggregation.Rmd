@@ -581,94 +581,6 @@ median_sd_fare
 
 ```
 
-<br>
-
-We can simply visualise our data in a chart. (We are not covering how to plot here.)
-
-<br>
-
-
-```{r message=FALSE, warning=FALSE, include=FALSE}
-
-test_theme <- theme_bw() +
-  # grid elements
-  theme(
-        panel.grid.major = element_line(color = "#BEBEBE"), # Adding major grid
-        panel.grid.minor = element_blank(), # Removing minor grid lines
-        panel.border = element_blank(), # Remove panel border
-        axis.line = element_blank(), # Remove axis lines
-        axis.ticks = element_blank(), # 
-        # Add axis line
-        #axis.line = element_line(colour = "black", # Colour to black
-                                 #size = 0.5), # Set thicness
-        
-        # Text elements
-        # Title
-        plot.title = element_text(size = 16, # Set font size
-                                  face = "bold", # Bold typeface
-                                  hjust = 0, # Left align
-                                  vjust = 2), # Raise slightly
-        # Subtitle
-        plot.subtitle = element_text(size = 14, # Font Size
-                                     margin = margin(t = 10) # Margin for plot text
-        ), 
-        # Caption
-        plot.caption = element_text(size = 9, # Font size
-                                    hjust = 1), # Right align 
-        # Axis titles
-        axis.title = element_text(size = 12), # Font size
-        
-        # Axis text
-        axis.text = element_text(size = 12), # Font size
-        
-        # Margin for axis text
-        axis.text.x = element_text(margin = margin(t = 5,
-                                                   b = 10)
-                                 
-        ),
-        legend.key = element_blank()  
-  )
-
-
-median_fare2 <- median_sd_fare %>% 
-    dplyr::mutate(pclass = recode(pclass, 
-                           "1" = "First Class", 
-                           "2" = "Second Class", 
-                           "3" = "Third Class")
-                ) 
-
-```
-
-
-```{r, echo=FALSE}
-
-
-ggplot2::ggplot(median_fare2,
-       aes(x = pclass,
-           y = number_of_passengers))+
-  geom_col(key_glyph = draw_key_dotplot,position="dodge",aes(fill=embarked)) + 
-  #new_theme +
-  scale_fill_manual(
-    values = c("#27a0cc", "#118c7b", "#206095"),
-    labels = c("Southampton", "Queenstown", "Cherbourg"))+
-   #custom_theme+
-  #new_theme + # best practice theme
- test_theme +
-  theme(
-    legend.position = "bottom", # ammending theme
-    #axis.title = element_text(hjust = 1), # align axis text
-    panel.grid.major.x = element_blank(),
-    legend.title = element_blank()
-  ) + # remove major gridlines on y axis
-  labs(
-    title = "Passenger Distribution By Port and Class", # labels
-    x = "Class",
-    y = "Number of Passengers"
-  )
-```
-
-
-<br>
 
 ## Exercise {.tabset .tabset-fade}
 
@@ -783,11 +695,7 @@ median_fare
 
 ***
 
-You have now completed Introduction to R. 
-
-Please complete the anonymous [Post-Course Survey on the Learning Hub](https://learninghub.ons.gov.uk/mod/feedback/complete.php?id=1371&courseid).
-
-Have a look at our other courses on our [Learning Hub dashboard](https://learninghub.ons.gov.uk/totara/dashboard/index.php?id=6) to find out how to further your learning. 
+We will now continue with the Control Flow, Loops & Functions section of the course (supplied as separate material).
 
 ***
 

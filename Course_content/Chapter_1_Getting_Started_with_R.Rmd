@@ -166,7 +166,7 @@ To change this setting go to **Tools -> Global Options -> “Save workspace to .
 
 We are first going to learn about how to interact with the console, which is the bottom left pane.
 
-This is where you can type code that executes immediately. This is also known as the **command line**.
+This is where you can type code that executes immediately.
 
 This is where you will see R output. You can also type in and run code from here if you don’t want to save it.
 
@@ -321,7 +321,7 @@ Type the following in your script and run the code.
 
 <br>
 
-Its best practise to leave comments in your code to what your code is actually doing as code can get quite long and complicated and other people may need to use it.
+It's best practise to leave comments in your code to what your code is actually doing as code can get quite long and complicated and other people may need to use it.
 
 We do this by using the **hash (#)**.
 
@@ -1246,26 +1246,9 @@ Which sections appear can vary from help page to help page, but you can usually 
 
 <br>
 
-## Yammer
+## More tips and tricks on how to find help
 
-Within ONS we have two groups on Yammer, 
-
-* The **R User Group** which you can post any issues you are facing and people will suggests solutions
-
-* The **Coding in the Kitchen** group which is used to share tips and best practice.
-
-***
-
-<br>
-
-## Cross Government Data Science Slack
-
-[The Cross Goverment Data Science Slack](https://govdatascience.slack.com/) is a place to talk to other people working with Data across government.
-It has about 3000 members and its mostly R and python based and people post training materials, blogs events etc.
-
-***
-
-<br>
+There is a [separate appendix included with this course](../Additional_content/How-to-get-help.html) with more extensive information on how to effectively find help and solve R coding problems.
 
 ## The **Training team – Data.Science.Campus.Faculty@ons.gov.uk**
 

@@ -1,15 +1,19 @@
 ### Make example data file from ONS CPI data:
 
 library(readxl)
-library(tidyverse)
+library(tibble)
+library(stringr)
 library(openxlsx)
 
 ### Indices
 ### File sourced September 2022 from
 ### https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls
+cpi_dat_file <- "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls"
+dat_file_dest <- "Data/consumerpriceinflationdetailedreferencetables.xls"
+download.file(cpi_dat_file, dat_file_dest, "libcurl", quiet = FALSE, mode = "w")
 
 dat <- 
-  read_excel("~/Downloads/consumerpriceinflationdetailedreferencetables.xls", 
+  read_excel("Data/consumerpriceinflationdetailedreferencetables.xls", 
              sheet = "Table 9", skip = 21)
 
 ### Set missing col names for first two cols

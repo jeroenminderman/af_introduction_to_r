@@ -14,6 +14,11 @@ output:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 library(dplyr)
+
+if(!file.exists("Data/CPI indices example.xlsx")) {
+  source("../R/build_CPI_data_example.R")
+}
+
 ```
 
 In this exercise, we will practice the data frame operations that we have

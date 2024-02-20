@@ -12,20 +12,16 @@ if(bname=="Additional_content") {
   path_prepend <- ""
 }
 
+source(paste0(path_prepend, "R/helpers.R"))
+
 ### Indices
 ### File sourced September 2022 from
 ### https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls
-cpi_dat_file <- "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls"
 dat_file_dest <- paste0(path_prepend, "Data/consumerpriceinflationdetailedreferencetables.xls")
 cpi_codes_file <- paste0(path_prepend, "Data/CPI codes and names.xlsx")
 cpi_example_data_file <- paste0(path_prepend, "Data/CPI indices example.xlsx")
-if(!file.exists(dat_file_dest)) {
-  download.file(cpi_dat_file, dat_file_dest, "auto", quiet = FALSE, mode = "wb")
-}
 
-while(!file.exists(dat_file_dest)) {
-  Sys.sleep(0.5)
-}
+download_cpi_file(dat_file_dest)
 
 dat <- 
   read_excel(dat_file_dest, 

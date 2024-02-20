@@ -184,21 +184,3 @@ dplyr::count(juice_sales, juice)
 
 Wonderful! We have managed to process the data so as our count function works 
 as we want it to.
-
-# Exercise
-
-Now we have covered some of the ways to standardise strings, it's your turn to 
-try it out on some "real" data. The file `cause_of_death.csv` contains one 
-column describing the cause of death for individuals who have died. 
-
-```{r read death data}
-cause_of_death = read.csv('../Data/cause_of_death.csv')
-```
-
-Can you standardise this data using the methods above so as it is easier to 
-summarise? You may want to summarise using `dplyr::count()`, as above.
-
-## Further Exercise
-
-What other steps do you think could be taken to standardise the strings? Use 
-the documentation and online forums to work out how to do this.

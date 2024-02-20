@@ -5,15 +5,30 @@ library(tibble)
 library(stringr)
 library(openxlsx)
 
+bname <- basename(getwd())
+if(bname=="Additional_content") {
+  path_prepend <- "../"
+} else {
+  path_prepend <- ""
+}
+
 ### Indices
 ### File sourced September 2022 from
 ### https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls
 cpi_dat_file <- "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls"
-dat_file_dest <- "Data/consumerpriceinflationdetailedreferencetables.xls"
-download.file(cpi_dat_file, dat_file_dest, "libcurl", quiet = FALSE, mode = "w")
+dat_file_dest <- paste0(path_prepend, "Data/consumerpriceinflationdetailedreferencetables.xls")
+cpi_codes_file <- paste0(path_prepend, "Data/CPI codes and names.xlsx")
+cpi_example_data_file <- paste0(path_prepend, "Data/CPI indices example.xlsx")
+if(!file.exists(dat_file_dest)) {
+  download.file(cpi_dat_file, dat_file_dest, "auto", quiet = FALSE, mode = "wb")
+}
+
+while(!file.exists(dat_file_dest)) {
+  Sys.sleep(0.5)
+}
 
 dat <- 
-  read_excel("Data/consumerpriceinflationdetailedreferencetables.xls", 
+  read_excel(dat_file_dest, 
              sheet = "Table 9", skip = 21)
 
 ### Set missing col names for first two cols
@@ -37,7 +52,7 @@ dat <- add_column(dat, catn0=substr(dat$catn, 1, 4), .after="catn")
 dat_cats <- as.data.frame(str_split_fixed(dat$cat, " ", 2))
 names(dat_cats) <- c("Code","Name")
 ### Save numeric code - name table
-write.xlsx(dat_cats, "Data/CPI codes and names.xlsx")
+write.xlsx(dat_cats, cpi_codes_file)
 
 ### Strip out code name from CPI indices table:
 dat$cat <- str_split_fixed(dat$cat, " ", 2)[,1]
@@ -49,7 +64,7 @@ names(dat)[names(dat)=="catn"] <- "CODE"
 names(dat)[names(dat)=="catn0"] <- "Short code"
 names(dat)[3:ncol(dat)] <- paste0("i",names(dat)[3:ncol(dat)])
 ### Save index data file example:
-write.xlsx(dat, "Data/CPI indices example.xlsx")
+write.xlsx(dat, cpi_example_data_file)
 
 
 # ### Weights

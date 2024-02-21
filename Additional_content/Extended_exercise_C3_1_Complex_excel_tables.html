@@ -1564,7 +1564,7 @@ the Office for National Statistics website. We will use the package
 cpi_excel_url &lt;- &#39;https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/consumerpriceinflationdetailedreferencetables.xls&#39;
 
 # Download the file to your Home folder. Change the &quot;path&quot; string as required.
-get_msg &lt;- httr::GET(cpi_excel_url, write_disk(path = &quot;~//consumerpriceinflationdetailedreferencetables.xls&quot;))</code></pre>
+get_msg &lt;- httr::GET(cpi_excel_url, write_disk(path = &quot;../Data/consumerpriceinflationdetailedreferencetables.xls&quot;))</code></pre>
 <p>This code will create a temporary file on your machine for the data.
 This is helpful when you are not sure if you want to keep the whole file
 indefinitely as temporary files will be deleted when the computer
@@ -1575,7 +1575,7 @@ browser, save the file somewhere accessible on your computer, and copy
 the full path to the file to your clipboard. Then assign the variable
 <code>cpi_excel</code> the text path to the file you saved, for
 example:</strong></p>
-<pre class="r"><code>cpi_excel &lt;- &quot;~//consumerpriceinflationdetailedreferencetables.xls&quot;</code></pre>
+<pre class="r"><code>cpi_excel &lt;- &quot;../Data/consumerpriceinflationdetailedreferencetables.xls&quot;</code></pre>
 <p>You should then be able to continue with the examples/code below.</p>
 <blockquote>
 <p>Throughout this exercise, we strongly encourage you to open and
@@ -1630,7 +1630,7 @@ readxl::excel_sheets(cpi_excel)</code></pre>
 ## [49] &quot;Table 48&quot;             &quot;Table 49&quot;             &quot;Table 50&quot;            
 ## [52] &quot;Table 51a,51b&quot;        &quot;Table 52&quot;             &quot;Table 53&quot;            
 ## [55] &quot;Table 54&quot;             &quot;Table 55&quot;             &quot;Table 56&quot;            
-## [58] &quot;Table 57&quot;             &quot;Table 58&quot;</code></pre>
+## [58] &quot;Table 57&quot;</code></pre>
 <pre class="r"><code># Here we use the &quot;sheet=&quot; argument to read specific sheets:
 cpi_table13 &lt;- readxl::read_excel(cpi_excel, sheet = &quot;Table 13&quot;)</code></pre>
 <pre><code>## New names:
@@ -1725,10 +1725,10 @@ head(cpi_table13)</code></pre>
 ## 2 Table 13           CPIH~ &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt; 
 ## 3 &lt;NA&gt;               &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt; 
 ## 4 &lt;NA&gt;               2015~ &lt;NA&gt;  Annu~ &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt; 
-## 5 &lt;NA&gt;               &lt;NA&gt;  &lt;NA&gt;  2021  2021  2021  2021  2021  2021  2021  2022 
-## 6 &lt;NA&gt;               &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  Jul   Aug   Sep   Oct   Nov   Dec   Jan  
-## # ... with 6 more variables: ...12 &lt;chr&gt;, ...13 &lt;chr&gt;, ...14 &lt;chr&gt;,
-## #   ...15 &lt;chr&gt;, ...16 &lt;chr&gt;, ...17 &lt;chr&gt;</code></pre>
+## 5 &lt;NA&gt;               &lt;NA&gt;  &lt;NA&gt;  2021  2021  2021  2022  2022  2022  2022  2022 
+## 6 &lt;NA&gt;               &lt;NA&gt;  &lt;NA&gt;  &lt;NA&gt;  Nov   Dec   Jan   Feb   Mar   Apr   May  
+## # i 6 more variables: ...12 &lt;chr&gt;, ...13 &lt;chr&gt;, ...14 &lt;chr&gt;, ...15 &lt;chr&gt;,
+## #   ...16 &lt;chr&gt;, ...17 &lt;chr&gt;</code></pre>
 <pre class="r"><code># Note that column names in the R object have just been inferred, and are not
 # very useful:
 names(cpi_table13)</code></pre>
@@ -1793,24 +1793,24 @@ numbers/values.</p>
 ## * `` -&gt; `...1`
 ## * `` -&gt; `...2`
 ## * `` -&gt; `...3`
-## * `Jul` -&gt; `Jul...4`
-## * `Jul` -&gt; `Jul...16`</code></pre>
+## * `Nov` -&gt; `Nov...4`
+## * `Nov` -&gt; `Nov...16`</code></pre>
 <pre class="r"><code>cpi_table13 </code></pre>
 <pre><code>## # A tibble: 111 x 16
-##    ...1  ...2       ...3 Jul...4   Aug   Sep   Oct   Nov   Dec   Jan   Feb   Mar
+##    ...1  ...2       ...3 Nov...4   Dec   Jan   Feb   Mar   Apr   May   Jun   Jul
 ##    &lt;chr&gt; &lt;chr&gt;     &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-##  1 L522  CPIH (ov~ 112.    111.  112.  112.   113.  114.  115.  115.  115.  116.
-##  2 &lt;NA&gt;  &lt;NA&gt;       NA      NA    NA    NA     NA    NA    NA    NA    NA    NA 
-##  3 L52F  All goods 108.    108.  109.  109.   111.  112.  113.  113.  114   116.
-##  4 L5JE  Food, al~ 109.    108.  109.  109.   109.  110.  111.  112.  113   114.
-##  5 L5JF  Processe~ 105.    104.  106   106.   106.  107.  108.  109.  110.  110.
-##  6 L5JG  Non-proc~ 103.    102.  103.  103.   104.  105.  107.  107.  108.  108.
-##  7 L5JH  Seasonal~ 106.    105.  105.  106.   107.  108.  110.  111.  112.  111.
-##  8 L52J  Meat       99.6    99.1  99.9  99.5  100.  101.  103.  103.  104.  104.
-##  9 L524  Alcoholi~ 120.    119.  120.  120.   120.  123.  122.  123.  123.  125.
-## 10 &lt;NA&gt;  &lt;NA&gt;       NA      NA    NA    NA     NA    NA    NA    NA    NA    NA 
-## # ... with 101 more rows, and 4 more variables: Apr &lt;dbl&gt;, May &lt;dbl&gt;,
-## #   Jun &lt;dbl&gt;, Jul...16 &lt;dbl&gt;</code></pre></li>
+##  1 L522  CPIH (ov~ 112.     114.  115.  115.  115.  116.  119   120.  120.  121.
+##  2 &lt;NA&gt;  &lt;NA&gt;       NA       NA    NA    NA    NA    NA    NA    NA    NA    NA 
+##  3 L52F  All goods 108.     112.  113.  113.  114   116.  120.  121.  122.  122.
+##  4 L5JE  Food, al~ 109.     110.  111.  112.  113   114.  115.  116.  117.  119.
+##  5 L5JF  Processe~ 105.     107.  108.  109.  110.  110.  112.  114.  115.  119.
+##  6 L5JG  Non-proc~ 103.     105.  107.  107.  108.  108.  109.  110.  112.  114.
+##  7 L5JH  Seasonal~ 106.     108.  110.  111.  112.  111.  112   113.  114.  116 
+##  8 L52J  Meat       99.6    101.  103.  103.  104.  104.  106.  108.  110.  112.
+##  9 L524  Alcoholi~ 120.     123.  122.  123.  123.  125.  125.  125.  126.  126.
+## 10 &lt;NA&gt;  &lt;NA&gt;       NA       NA    NA    NA    NA    NA    NA    NA    NA    NA 
+## # i 101 more rows
+## # i 4 more variables: Aug &lt;dbl&gt;, Sep &lt;dbl&gt;, Oct &lt;dbl&gt;, Nov...16 &lt;dbl&gt;</code></pre></li>
 <li><p>As above. When we’ve read in the data, we can use
 <code>names()</code> and <code>str()</code> again to check that this
 extra approach has certainly helped somewhat - note that the core value
@@ -1819,25 +1819,21 @@ values. We still have some column names that we need to clean up, but we
 will cover how to do this in a later exercise.</p>
 <pre class="r"><code>head(cpi_table13)</code></pre>
 <pre><code>## # A tibble: 6 x 16
-##   ...1  ...2        ...3 Jul...4   Aug   Sep   Oct   Nov   Dec   Jan   Feb   Mar
+##   ...1  ...2        ...3 Nov...4   Dec   Jan   Feb   Mar   Apr   May   Jun   Jul
 ##   &lt;chr&gt; &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-## 1 L522  CPIH (ove~  112.    111.  112.  112.  113.  114.  115.  115.  115.  116.
+## 1 L522  CPIH (ove~  112.    114.  115.  115.  115.  116.  119   120.  120.  121.
 ## 2 &lt;NA&gt;  &lt;NA&gt;         NA      NA    NA    NA    NA    NA    NA    NA    NA    NA 
-## 3 L52F  All goods   108.    108.  109.  109.  111.  112.  113.  113.  114   116.
-## 4 L5JE  Food, alc~  109.    108.  109.  109.  109.  110.  111.  112.  113   114.
-## 5 L5JF  Processed~  105.    104.  106   106.  106.  107.  108.  109.  110.  110.
-## 6 L5JG  Non-proce~  103.    102.  103.  103.  104.  105.  107.  107.  108.  108.
-## # ... with 4 more variables: Apr &lt;dbl&gt;, May &lt;dbl&gt;, Jun &lt;dbl&gt;, Jul...16 &lt;dbl&gt;</code></pre>
+## 3 L52F  All goods   108.    112.  113.  113.  114   116.  120.  121.  122.  122.
+## 4 L5JE  Food, alc~  109.    110.  111.  112.  113   114.  115.  116.  117.  119.
+## 5 L5JF  Processed~  105.    107.  108.  109.  110.  110.  112.  114.  115.  119.
+## 6 L5JG  Non-proce~  103.    105.  107.  107.  108.  108.  109.  110.  112.  114.
+## # i 4 more variables: Aug &lt;dbl&gt;, Sep &lt;dbl&gt;, Oct &lt;dbl&gt;, Nov...16 &lt;dbl&gt;</code></pre>
 <pre class="r"><code>str(cpi_table13)</code></pre>
 <pre><code>## tibble [111 x 16] (S3: tbl_df/tbl/data.frame)
 ##  $ ...1    : chr [1:111] &quot;L522&quot; NA &quot;L52F&quot; &quot;L5JE&quot; ...
 ##  $ ...2    : chr [1:111] &quot;CPIH (overall index)&quot; NA &quot;All goods&quot; &quot;Food, alcoholic beverages &amp; tobacco&quot; ...
 ##  $ ...3    : num [1:111] 112 NA 108 109 105 ...
-##  $ Jul...4 : num [1:111] 111 NA 108 108 104 ...
-##  $ Aug     : num [1:111] 112 NA 109 109 106 ...
-##  $ Sep     : num [1:111] 112 NA 109 109 106 ...
-##  $ Oct     : num [1:111] 113 NA 111 109 106 ...
-##  $ Nov     : num [1:111] 114 NA 112 110 107 ...
+##  $ Nov...4 : num [1:111] 114 NA 112 110 107 ...
 ##  $ Dec     : num [1:111] 115 NA 113 111 108 ...
 ##  $ Jan     : num [1:111] 115 NA 113 112 109 ...
 ##  $ Feb     : num [1:111] 115 NA 114 113 110 ...
@@ -1845,11 +1841,15 @@ will cover how to do this in a later exercise.</p>
 ##  $ Apr     : num [1:111] 119 NA 120 115 112 ...
 ##  $ May     : num [1:111] 120 NA 121 116 114 ...
 ##  $ Jun     : num [1:111] 120 NA 122 117 115 ...
-##  $ Jul...16: num [1:111] 121 NA 122 119 119 ...</code></pre>
+##  $ Jul     : num [1:111] 121 NA 122 119 119 ...
+##  $ Aug     : num [1:111] 122 NA 123 121 120 ...
+##  $ Sep     : num [1:111] 122 NA 124 122 122 ...
+##  $ Oct     : num [1:111] 124 NA 127 124 124 ...
+##  $ Nov...16: num [1:111] 125 NA 128 125 126 ...</code></pre>
 <pre class="r"><code>names(cpi_table13)</code></pre>
-<pre><code>##  [1] &quot;...1&quot;     &quot;...2&quot;     &quot;...3&quot;     &quot;Jul...4&quot;  &quot;Aug&quot;      &quot;Sep&quot;     
-##  [7] &quot;Oct&quot;      &quot;Nov&quot;      &quot;Dec&quot;      &quot;Jan&quot;      &quot;Feb&quot;      &quot;Mar&quot;     
-## [13] &quot;Apr&quot;      &quot;May&quot;      &quot;Jun&quot;      &quot;Jul...16&quot;</code></pre></li>
+<pre><code>##  [1] &quot;...1&quot;     &quot;...2&quot;     &quot;...3&quot;     &quot;Nov...4&quot;  &quot;Dec&quot;      &quot;Jan&quot;     
+##  [7] &quot;Feb&quot;      &quot;Mar&quot;      &quot;Apr&quot;      &quot;May&quot;      &quot;Jun&quot;      &quot;Jul&quot;     
+## [13] &quot;Aug&quot;      &quot;Sep&quot;      &quot;Oct&quot;      &quot;Nov...16&quot;</code></pre></li>
 </ol>
 </div>
 </div>
@@ -1894,7 +1894,7 @@ of cells defined by columns A and B, and rows 2 and 4.</p>
 ## 4 2007        84.2  82.8  83.1  83.4  83.9  84.2  84.5  84.1  84.4  84.4  84.8
 ## 5 2008        87.5  85.3  85.9  86.2  86.7  87.2  87.7  87.8  88.3  88.7  88.7
 ## 6 2009        90.1  88.8  89.5  89.6  89.7  90.1  90.2  90.2  90.6  90.4  90.5
-## # ... with 2 more variables: Nov &lt;dbl&gt;, Dec &lt;dbl&gt;</code></pre>
+## # i 2 more variables: Nov &lt;dbl&gt;, Dec &lt;dbl&gt;</code></pre>
 <pre class="r"><code>head(cpi_table18b)</code></pre>
 <pre><code>## # A tibble: 6 x 14
 ##    ...1 change   Jan   Feb   Mar   Apr   May   Jun   Jul   Aug   Sep   Oct   Nov
@@ -1905,7 +1905,7 @@ of cells defined by columns A and B, and rows 2 and 4.</p>
 ## 4  2008    4     3     3.3   3.3   3.4   3.5   3.8   4.3   4.6   5.1   4.6   4.1
 ## 5  2009    2.9   4.1   4.2   3.9   3.5   3.3   2.9   2.8   2.5   1.9   2.1   2.3
 ## 6  2010    1.1   1.2   0.7   1     1.2   1     1     0.8   1     1.1   1.2   1.3
-## # ... with 1 more variable: Dec &lt;dbl&gt;</code></pre>
+## # i 1 more variable: Dec &lt;dbl&gt;</code></pre>
 <pre class="r"><code>str(cpi_table18a)</code></pre>
 <pre><code>## tibble [18 x 14] (S3: tbl_df/tbl/data.frame)
 ##  $ ...1   : chr [1:18] &quot;2015=100&quot; &quot;2005&quot; &quot;2006&quot; &quot;2007&quot; ...
@@ -2016,9 +2016,9 @@ have achieved what we wanted:</p>
 <pre><code>## # A tibble: 2 x 14
 ##    ...1 ...2  ...3  ...4  ...5  ...6  ...7  ...8  ...9  ...10 ...11 ...12 ...13
 ##   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;
-## 1  2021 2021  2021  2021  2021  2021  2021  2022  2022  2022  2022  2022  2022 
-## 2    NA Jul   Aug   Sep   Oct   Nov   Dec   Jan   Feb   Mar   Apr   May   Jun  
-## # ... with 1 more variable: ...14 &lt;chr&gt;</code></pre>
+## 1  2021 2021  2021  2022  2022  2022  2022  2022  2022  2022  2022  2022  2022 
+## 2    NA Nov   Dec   Jan   Feb   Mar   Apr   May   Jun   Jul   Aug   Sep   Oct  
+## # i 1 more variable: ...14 &lt;chr&gt;</code></pre>
 <p>Note that you now have a small table with two rows; one with a series
 of years, and one with months in each of those years. It’s really the
 combination of those two that should form the column headers.</p>
@@ -2042,9 +2042,9 @@ Again, we print the result so we can see what we’ve done:</p>
 col_years &lt;- cpi_table13_headers[1,]
 new_col_names &lt;- paste(col_months, col_years)
 new_col_names</code></pre>
-<pre><code>##  [1] &quot;NA 2021&quot;  &quot;Jul 2021&quot; &quot;Aug 2021&quot; &quot;Sep 2021&quot; &quot;Oct 2021&quot; &quot;Nov 2021&quot;
-##  [7] &quot;Dec 2021&quot; &quot;Jan 2022&quot; &quot;Feb 2022&quot; &quot;Mar 2022&quot; &quot;Apr 2022&quot; &quot;May 2022&quot;
-## [13] &quot;Jun 2022&quot; &quot;Jul 2022&quot;</code></pre>
+<pre><code>##  [1] &quot;NA 2021&quot;  &quot;Nov 2021&quot; &quot;Dec 2021&quot; &quot;Jan 2022&quot; &quot;Feb 2022&quot; &quot;Mar 2022&quot;
+##  [7] &quot;Apr 2022&quot; &quot;May 2022&quot; &quot;Jun 2022&quot; &quot;Jul 2022&quot; &quot;Aug 2022&quot; &quot;Sep 2022&quot;
+## [13] &quot;Oct 2022&quot; &quot;Nov 2022&quot;</code></pre>
 <p>Finally, we note that we need to add column names for the first two
 columns in Table 3. We can just add these two strings to the front/top
 of the column name vector we just made (<code>new_col_names</code>),
@@ -2056,17 +2056,17 @@ result:</p>
 names(cpi_table13) &lt;- new_col_names
 head(cpi_table13)</code></pre>
 <pre><code>## # A tibble: 6 x 16
-##   code  category           `NA 2021` `Jul 2021` `Aug 2021` `Sep 2021` `Oct 2021`
+##   code  category           `NA 2021` `Nov 2021` `Dec 2021` `Jan 2022` `Feb 2022`
 ##   &lt;chr&gt; &lt;chr&gt;                  &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
-## 1 L522  CPIH (overall ind~      112.       111.       112.       112.       113.
+## 1 L522  CPIH (overall ind~      112.       114.       115.       115.       115.
 ## 2 &lt;NA&gt;  &lt;NA&gt;                     NA         NA         NA         NA         NA 
-## 3 L52F  All goods               108.       108.       109.       109.       111.
-## 4 L5JE  Food, alcoholic b~      109.       108.       109.       109.       109.
-## 5 L5JF  Processed food &amp; ~      105.       104.       106        106.       106.
-## 6 L5JG  Non-processed food      103.       102.       103.       103.       104.
-## # ... with 9 more variables: `Nov 2021` &lt;dbl&gt;, `Dec 2021` &lt;dbl&gt;,
-## #   `Jan 2022` &lt;dbl&gt;, `Feb 2022` &lt;dbl&gt;, `Mar 2022` &lt;dbl&gt;, `Apr 2022` &lt;dbl&gt;,
-## #   `May 2022` &lt;dbl&gt;, `Jun 2022` &lt;dbl&gt;, `Jul 2022` &lt;dbl&gt;</code></pre>
+## 3 L52F  All goods               108.       112.       113.       113.       114 
+## 4 L5JE  Food, alcoholic b~      109.       110.       111.       112.       113 
+## 5 L5JF  Processed food &amp; ~      105.       107.       108.       109.       110.
+## 6 L5JG  Non-processed food      103.       105.       107.       107.       108.
+## # i 9 more variables: `Mar 2022` &lt;dbl&gt;, `Apr 2022` &lt;dbl&gt;, `May 2022` &lt;dbl&gt;,
+## #   `Jun 2022` &lt;dbl&gt;, `Jul 2022` &lt;dbl&gt;, `Aug 2022` &lt;dbl&gt;, `Sep 2022` &lt;dbl&gt;,
+## #   `Oct 2022` &lt;dbl&gt;, `Nov 2022` &lt;dbl&gt;</code></pre>
 </div>
 </div>
 <div id="writing-a-new-excel-file" class="section level1 tabset" number="5">
